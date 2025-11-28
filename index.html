@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modul Pembelajaran Teks Berita</title>
+    <script src="/_sdk/element_sdk.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        box-sizing: border-box;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes scaleIn {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .content-section {
+        display: none;
+      }
+
+      .content-section.active {
+        display: block;
+        animation: fadeInUp 0.6s ease;
+      }
+
+      .menu-card {
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .menu-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+
+      .menu-card:hover::before {
+        left: 100%;
+      }
+
+      .menu-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .menu-card .emoji {
+        animation: float 3s ease-in-out infinite;
+      }
+
+      .header-animated {
+        animation: fadeInDown 0.8s ease;
+      }
+
+      .card-animated {
+        animation: scaleIn 0.6s ease;
+      }
+
+      .card-animated:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+
+      .card-animated:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+
+      .info-section {
+        transition: all 0.3s ease;
+        padding: 1.5rem;
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+      }
+
+      .info-section:hover {
+        transform: translateX(10px);
+        box-shadow: -4px 0 0 0 currentColor;
+      }
+
+      .back-button {
+        transition: all 0.3s ease;
+      }
+
+      .back-button:hover {
+        transform: translateX(-5px);
+      }
+
+      .gradient-text {
+        background: linear-gradient(135deg, #99bc85 0%, #7da368 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  </head>
+  <body class="min-h-full">
+    <div id="app" class="w-full min-h-full">
+      <!-- Header -->
+      <header
+        id="header"
+        class="w-full py-12 px-6 text-center header-animated"
+        style="background: linear-gradient(135deg, #99bc85 0%, #7da368 100%)"
+      >
+        <div class="max-w-4xl mx-auto">
+          <div class="text-6xl mb-4">📚</div>
+          <h1 id="mainTitle" class="text-5xl font-bold mb-4 text-white">
+            Modul Pembelajaran Bahasa Indonesia
+          </h1>
+          <p id="subtitle" class="text-2xl text-white opacity-90">
+            Teks Berita - Fase F/Kelas XI
+          </p>
+          <div class="mt-6 flex justify-center gap-2">
+            <span
+              class="px-4 py-2 bg-white bg-opacity-20 rounded-full text-white text-sm"
+              >📝 3 JP</span
+            >
+            <span
+              class="px-4 py-2 bg-white bg-opacity-20 rounded-full text-white text-sm"
+              >🎯 Project Based Learning</span
+            >
+            <span
+              class="px-4 py-2 bg-white bg-opacity-20 rounded-full text-white text-sm"
+              >👥 SMA/MA</span
+            >
+          </div>
+        </div>
+      </header>
+      <!-- Main Content -->
+      <main class="w-full px-6 pb-12">
+        <!-- Home View - Menu Cards -->
+        <div id="homeView" class="content-section active max-w-6xl mx-auto">
+          <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold mb-4 gradient-text">
+              Pilih Menu Pembelajaran
+            </h2>
+            <p class="text-lg text-gray-600">
+              Klik salah satu kartu untuk menjelajahi konten
+            </p>
+          </div>
+          <div class="grid md:grid-cols-2 gap-8">
+            <!-- Card 1: Informasi Umum -->
+            <div
+              id="menuCard1"
+              class="menu-card card-animated rounded-2xl p-10 shadow-xl border-2 border-transparent hover:border-green-300"
+            >
+              <div class="emoji text-7xl mb-6">📋</div>
+              <div class="mb-2">
+                <span
+                  class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold"
+                  >MODUL</span
+                >
+              </div>
+              <h3 id="menuItem1" class="text-3xl font-bold mb-4">
+                Informasi Umum
+              </h3>
+              <p class="text-base mb-6 leading-relaxed">
+                Identitas modul, kompetensi awal, profil pelajar Pancasila,
+                sarana prasarana, dan model pembelajaran
+              </p>
+              <button
+                class="w-full px-6 py-3 rounded-xl font-bold transition-all shadow-md hover:shadow-xl"
+              >
+                Lihat Detail
+                <span
+                  class="inline-block ml-2 transition-transform group-hover:translate-x-2"
+                  >→</span
+                >
+              </button>
+            </div>
+            <!-- Card 2: Kompetensi Inti -->
+            <div
+              id="menuCard2"
+              class="menu-card card-animated rounded-2xl p-10 shadow-xl border-2 border-transparent hover:border-green-300"
+            >
+              <div class="emoji text-7xl mb-6">🎯</div>
+              <div class="mb-2">
+                <span
+                  class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold"
+                  >KOMPETENSI</span
+                >
+              </div>
+              <h3 id="menuItem2" class="text-3xl font-bold mb-4">
+                Kompetensi Inti
+              </h3>
+              <p class="text-base mb-6 leading-relaxed">
+                Capaian pembelajaran, tujuan pembelajaran, indikator, pemahaman
+                bermakna, dan pertanyaan pemantik
+              </p>
+              <button
+                class="w-full px-6 py-3 rounded-xl font-bold transition-all shadow-md hover:shadow-xl"
+              >
+                Lihat Detail
+                <span
+                  class="inline-block ml-2 transition-transform group-hover:translate-x-2"
+                  >→</span
+                >
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Informasi Umum View -->
+        <div id="infoUmumView" class="content-section max-w-5xl mx-auto">
+          <button
+            id="backBtn1"
+            class="back-button mb-8 px-6 py-3 rounded-xl font-bold transition-all shadow-lg hover:shadow-xl"
+          >
+            <span class="inline-block mr-2">←</span> Kembali ke Menu
+          </button>
+          <div class="rounded-2xl p-10 shadow-2xl border border-gray-200">
+            <div class="text-center mb-10">
+              <div class="text-6xl mb-4">📋</div>
+              <h2 class="text-4xl font-bold gradient-text mb-2">
+                INFORMASI UMUM
+              </h2>
+              <div
+                class="w-24 h-1 bg-gradient-to-r from-green-500 to-emerald-500 mx-auto rounded-full"
+              ></div>
+            </div>
+            <!-- A. Identitas Modul -->
+            <div
+              class="info-section bg-gradient-to-r from-blue-50 to-purple-50"
+            >
+              <h3 class="text-2xl font-bold mb-4 flex items-center">
+                <span class="text-3xl mr-3">👤</span> A. Identitas Modul
+              </h3>
+              <div class="grid md:grid-cols-2 gap-4 text-base">
+                <div class="flex items-start">
+                  <span class="mr-2">✏️</span>
+                  <div><strong>Nama Penyusun:</strong> Fauzi Abdilah</div>
+                </div>
+                <div class="flex items-start">
+                  <span class="mr-2">🏫</span>
+                  <div><strong>Instansi:</strong> SMA/MA</div>
+                </div>
+                <div class="flex items-start">
+                  <span class="mr-2">📖</span>
+                  <div><strong>Mata Pelajaran:</strong> Bahasa Indonesia</div>
+                </div>
+                <div class="flex items-start">
+                  <span class="mr-2">🎓</span>
+                  <div><strong>Fase/Kelas:</strong> Fase F/XI</div>
+                </div>
+                <div class="flex items-start">
+                  <span class="mr-2">📰</span>
+                  <div><strong>Elemen/Materi:</strong> Teks Berita</div>
+                </div>
+                <div class="flex items-start">
+                  <span class="mr-2">📅</span>
+                  <div><strong>Tahun Pelajaran:</strong> 2025/2026</div>
+                </div>
+                <div class="flex items-start md:col-span-2">
+                  <span class="mr-2">⏰</span>
+                  <div><strong>Alokasi Waktu:</strong> 3x 40 Menit (3 JP)</div>
+                </div>
+              </div>
+            </div>
+            <!-- B. Kompetensi Awal -->
+            <div class="info-section bg-gradient-to-r from-green-50 to-teal-50">
+              <h3 class="text-2xl font-bold mb-4 flex items-center">
+                <span class="text-3xl mr-3">🌱</span> B. Kompetensi Awal
+              </h3>
+              <ol class="space-y-4 text-base">
+                <li class="flex items-start">
+                  <span class="font-bold mr-3 text-green-600 min-w-[2rem]"
+                    >1.</span
+                  >
+                  <span
+                    >Peserta didik memiliki pengetahuan dasar mengenai
+                    pengertian dan unsur-unsur teks berita, serta dapat
+                    membedakan fakta dan opini melalui penggunaan media
+                    Kodular.</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <span class="font-bold mr-3 text-green-600 min-w-[2rem]"
+                    >2.</span
+                  >
+                  <span
+                    >Peserta didik memahami struktur dan ciri kaidah kebahasaan
+                    teks berita serta dapat menganalisis contoh berita melalui
+                    aplikasi Kodular.</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <span class="font-bold mr-3 text-green-600 min-w-[2rem]"
+                    >3.</span
+                  >
+                  <span
+                    >Peserta didik dapat menulis teks berita berdasarkan
+                    peristiwa faktual dan aktual dengan memerhatikan struktur
+                    dan kaidah kebahasaan menggunakan media Kodular.</span
+                  >
+                </li>
+              </ol>
+            </div>
+            <!-- C. Profil Pelajar Pancasila -->
+            <div class="info-section bg-gradient-to-r from-red-50 to-orange-50">
+              <h3 class="text-2xl font-bold mb-4 flex items-center">
+                <span class="text-3xl mr-3">⭐</span> C. Profil Pelajar
+                Pancasila
+              </h3>
+              <div class="grid md:grid-cols-2 gap-4 text-base">
+                <div
+                  class="flex items-center p-3 bg-white rounded-lg shadow-sm"
+                >
+                  <span class="text-2xl mr-3">🙏</span>
+                  <span
+                    >Beriman dan bertaqwa kepada Tuhan Yang Maha Esa dan
+                    Berakhlak Mulia</span
+                  >
+                </div>
+                <div
+                  class="flex items-center p-3 bg-white rounded-lg shadow-sm"
+                >
+                  <span class="text-2xl mr-3">🧠</span>
+                  <span>Bernalar kritis</span>
+                </div>
+                <div
+                  class="flex items-center p-3 bg-white rounded-lg shadow-sm"
+                >
+                  <span class="text-2xl mr-3">💡</span> <span>Kreatif</span>
+                </div>
+                <div
+                  class="flex items-center p-3 bg-white rounded-lg shadow-sm"
+                >
+                  <span class="text-2xl mr-3">🤝</span>
+                  <span>Gotong royong</span>
+                </div>
+              </div>
+            </div>
+            <!-- D. Sarana dan Prasarana -->
+            <div
+              class="info-section bg-gradient-to-r from-yellow-50 to-amber-50"
+            >
+              <h3 class="text-2xl font-bold mb-4 flex items-center">
+                <span class="text-3xl mr-3">🛠️</span> D. Sarana dan Prasarana
+              </h3>
+              <div class="grid md:grid-cols-3 gap-3 text-base">
+                <div
+                  class="flex items-center p-3 bg-white rounded-lg shadow-sm"
+                >
+                  <span class="text-xl mr-2">📚</span>
+                  <span>Buku Bahasa Indonesia</span>
+                </div>
+                <div
+                  class="flex items-center p-3 bg-white rounded-lg shadow-sm"
+                >
+                  <span class="text-xl mr-2">💻</span> <span>Laptop</span>
+                </div>
+                <div
+                  class="flex items-center p-3 bg-white rounded-lg shadow-sm"
+                >
+                  <span class="text-xl mr-2">📽️</span> <span>Proyektor</span>
+                </div>
+                <div
+                  class="flex items-center p-3 bg-white rounded-lg shadow-sm"
+                >
+                  <span class="text-xl mr-2">🌐</span> <span>Internet</span>
+                </div>
+                <div
+                  class="flex items-center p-3 bg-white rounded-lg shadow-sm"
+                >
+                  <span class="text-xl mr-2">📝</span> <span>Papan tulis</span>
+                </div>
+                <div
+                  class="flex items-center p-3 bg-white rounded-lg shadow-sm"
+                >
+                  <span class="text-xl mr-2">📱</span> <span>Handphone</span>
+                </div>
+              </div>
+            </div>
+            <!-- E. Target Peserta Didik -->
+            <div
+              class="info-section bg-gradient-to-r from-indigo-50 to-purple-50"
+            >
+              <h3 class="text-2xl font-bold mb-4 flex items-center">
+                <span class="text-3xl mr-3">👥</span> E. Target Peserta Didik
+              </h3>
+              <div class="flex gap-4 text-base">
+                <div class="flex-1 p-4 bg-white rounded-lg shadow-sm">
+                  <div class="font-bold mb-2">Target Peserta Didik</div>
+                  <div class="text-indigo-600 font-semibold">Reguler</div>
+                </div>
+                <div class="flex-1 p-4 bg-white rounded-lg shadow-sm">
+                  <div class="font-bold mb-2">Jumlah Peserta Didik</div>
+                  <div class="text-indigo-600 font-semibold">-</div>
+                </div>
+              </div>
+            </div>
+            <!-- F. Model Pembelajaran -->
+            <div class="info-section bg-gradient-to-r from-pink-50 to-rose-50">
+              <h3 class="text-2xl font-bold mb-4 flex items-center">
+                <span class="text-3xl mr-3">🎯</span> F. Model Pembelajaran
+              </h3>
+              <div class="space-y-3 text-base">
+                <div
+                  class="p-4 bg-white rounded-lg shadow-sm flex items-center"
+                >
+                  <span class="text-2xl mr-3">🏫</span>
+                  <div><strong>Moda Pembelajaran:</strong> Tatap Muka</div>
+                </div>
+                <div
+                  class="p-4 bg-white rounded-lg shadow-sm flex items-center"
+                >
+                  <span class="text-2xl mr-3">🎨</span>
+                  <div>
+                    <strong>Model Pembelajaran:</strong> Project Based Learning
+                  </div>
+                </div>
+                <div
+                  class="p-4 bg-white rounded-lg shadow-sm flex items-center"
+                >
+                  <span class="text-2xl mr-3">📋</span>
+                  <div>
+                    <strong>Metode Pembelajaran:</strong> Tanya Jawab, Diskusi,
+                    dan Penugasan
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Kompetensi Inti View -->
+        <div id="kompetensiView" class="content-section max-w-5xl mx-auto">
+          <button
+            id="backBtn2"
+            class="back-button mb-8 px-6 py-3 rounded-xl font-bold transition-all shadow-lg hover:shadow-xl"
+          >
+            <span class="inline-block mr-2">←</span> Kembali ke Menu
+          </button>
+          <div class="rounded-2xl p-10 shadow-2xl border border-gray-200">
+            <div class="text-center mb-10">
+              <div class="text-6xl mb-4">🎯</div>
+              <h2 class="text-4xl font-bold gradient-text mb-2">
+                KOMPETENSI INTI
+              </h2>
+              <div
+                class="w-24 h-1 bg-gradient-to-r from-green-500 to-blue-500 mx-auto rounded-full"
+              ></div>
+            </div>
+            <!-- A. Capaian Pembelajaran -->
+            <div class="info-section bg-gradient-to-r from-blue-50 to-cyan-50">
+              <h3 class="text-2xl font-bold mb-4 flex items-center">
+                <span class="text-3xl mr-3">🎓</span> A. Capaian Pembelajaran
+              </h3>
+              <div
+                class="p-5 bg-white rounded-xl shadow-sm border-l-4 border-blue-500"
+              >
+                <h4 class="text-xl font-semibold mb-3 text-blue-700">
+                  📝 1. Elemen Menulis
+                </h4>
+                <p class="text-base leading-relaxed">
+                  Menulis gagasan, pandangan, imajinasi, dan/atau pengetahuan
+                  metakognisi dalam berbagai tipe teks secara logis, kritis, dan
+                  kreatif; dan mempublikasikan hasil karya di media cetak,
+                  elektronik, dan/atau digital.
+                </p>
+              </div>
+            </div>
+            <!-- B. Tujuan Pembelajaran -->
+            <div
+              class="info-section bg-gradient-to-r from-green-50 to-emerald-50"
+            >
+              <h3 class="text-2xl font-bold mb-4 flex items-center">
+                <span class="text-3xl mr-3">🎯</span> B. Tujuan Pembelajaran
+              </h3>
+              <div class="space-y-4 text-base">
+                <div
+                  class="p-5 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow border-l-4 border-green-500"
+                >
+                  <div class="flex items-start">
+                    <span class="text-2xl mr-4 mt-1">1️⃣</span>
+                    <span
+                      >Peserta didik mampu memahami mengenai pengertian dan
+                      unsur-unsur teks berita (5W+1H) melalu media pembelajaran
+                      Kodular.</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="p-5 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow border-l-4 border-green-500"
+                >
+                  <div class="flex items-start">
+                    <span class="text-2xl mr-4 mt-1">2️⃣</span>
+                    <span
+                      >Peserta didik mampu menganalisis struktur dan ciri kaidah
+                      kebahasaan teks berita dengan menggunakan aplikasi Kodular
+                      secara mandiri dan tepat.</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="p-5 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow border-l-4 border-green-500"
+                >
+                  <div class="flex items-start">
+                    <span class="text-2xl mr-4 mt-1">3️⃣</span>
+                    <span
+                      >Peserta didik mampu menulis teks berita berdasarkan
+                      faktual dan aktual dengan memerhatikan struktur dan kaidah
+                      kebahasaaan menggunakan media Kodular.</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- C. Indikator Pencapaian -->
+            <div
+              class="info-section bg-gradient-to-r from-purple-50 to-pink-50"
+            >
+              <h3 class="text-2xl font-bold mb-4 flex items-center">
+                <span class="text-3xl mr-3">✅</span> C. Indikator Pencapaian
+                Tujuan Pembelajaran
+              </h3>
+              <div class="space-y-4 text-base">
+                <div
+                  class="p-5 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow"
+                >
+                  <div class="flex items-start">
+                    <div
+                      class="w-8 h-8 rounded-full bg-purple-500 text-white flex items-center justify-center font-bold mr-4 flex-shrink-0"
+                    >
+                      1
+                    </div>
+                    <span
+                      >Peserta didik mampu memahami dan menjelaskan mengenai
+                      pengertian dan unsur-unsur teks berita (5W+1H) serta dapat
+                      membedakan fakta dan opini melalui media Kodular.</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="p-5 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow"
+                >
+                  <div class="flex items-start">
+                    <div
+                      class="w-8 h-8 rounded-full bg-purple-500 text-white flex items-center justify-center font-bold mr-4 flex-shrink-0"
+                    >
+                      2
+                    </div>
+                    <span
+                      >Peserta didik mampu mengidentifikasi struktur teks
+                      berita, lalu dapat menjelaskan mengenai kaidah kebahasaan
+                      teks berita, serta dapat mengenalisis teks berita
+                      berdasarkan struktur dan kaidah kebahasaannya.</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="p-5 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow"
+                >
+                  <div class="flex items-start">
+                    <div
+                      class="w-8 h-8 rounded-full bg-purple-500 text-white flex items-center justify-center font-bold mr-4 flex-shrink-0"
+                    >
+                      3
+                    </div>
+                    <span
+                      >Peserta didik mampu menulis teks berita berdasarkan
+                      peristiwa faktual dan aktual, lalu penulisannya sesuai
+                      dengan unsur, struktur, dan kaidah kebahasaan dengan
+                      tepat.</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- D. Pemahaman Bermakna -->
+            <div
+              class="info-section bg-gradient-to-r from-yellow-50 to-orange-50"
+            >
+              <h3 class="text-2xl font-bold mb-4 flex items-center">
+                <span class="text-3xl mr-3">💡</span> D. Pemahaman Bermakna
+              </h3>
+              <div
+                class="p-6 bg-white rounded-xl shadow-sm border-t-4 border-orange-400"
+              >
+                <p class="text-base leading-relaxed">
+                  Melalui pembelajaran menggunakan media pembelajaran Kodular
+                  berbantuan model problem based learning, peserta didik
+                  diharapkan dapat memaami bahwa teks berita berguna untuk
+                  sarana menyampaikan informasi yang faktual dan disajikan
+                  secara jelas, akurat, dan menarik. Selain itu, peserta didik
+                  juga dapat menyadari pentingnya keterampilan menulis teks
+                  berita sebagai keterampilan berbahasa di abad 21 yang dapat
+                  melatih berpikir kritis, peka terhadap peristiwa di sekita,
+                  serta mampu mengolah fakta menjadi tulisan yang informatif dan
+                  bertanggung jawab.
+                </p>
+              </div>
+            </div>
+            <!-- E. Pertanyaan Pemantik -->
+            <div class="info-section bg-gradient-to-r from-red-50 to-pink-50">
+              <h3 class="text-2xl font-bold mb-4 flex items-center">
+                <span class="text-3xl mr-3">❓</span> E. Pertanyaan Pemantik
+              </h3>
+              <div class="grid md:grid-cols-2 gap-4 text-base">
+                <div
+                  class="p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow"
+                >
+                  <div class="flex items-start">
+                    <span class="text-red-500 font-bold mr-3 text-lg">Q1</span>
+                    <span
+                      >Mengapa sebuah berita harus memuat fakta, bukan
+                      opini?</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow"
+                >
+                  <div class="flex items-start">
+                    <span class="text-red-500 font-bold mr-3 text-lg">Q2</span>
+                    <span
+                      >Bagaimana cara kita mengetahui bahwa informasi tersebut
+                      layak disebut sebagai berita?</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow"
+                >
+                  <div class="flex items-start">
+                    <span class="text-red-500 font-bold mr-3 text-lg">Q3</span>
+                    <span
+                      >Mengapa struktur teks berita harus disusun dengan runtut
+                      dan jelas?</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow"
+                >
+                  <div class="flex items-start">
+                    <span class="text-red-500 font-bold mr-3 text-lg">Q4</span>
+                    <span
+                      >Apa yang terjadi jika teks berita tidak mengikuti
+                      struktur dan kaidah kebahasaan yang benar?</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow"
+                >
+                  <div class="flex items-start">
+                    <span class="text-red-500 font-bold mr-3 text-lg">Q5</span>
+                    <span
+                      >Bagaimana cara menulis teks berita yang menarik tetapi
+                      tepat akurat dan sesuai fakta?</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow"
+                >
+                  <div class="flex items-start">
+                    <span class="text-red-500 font-bold mr-3 text-lg">Q6</span>
+                    <span
+                      >Apa manfaat menulis teks berita bagi kehidupan kita di
+                      era digital saat ini?</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script>
+      const defaultConfig = {
+        background_color: "#f0fdf4",
+        card_color: "#ffffff",
+        text_color: "#1e293b",
+        primary_action_color: "#99BC85",
+        secondary_action_color: "#7da368",
+        main_title: "Modul Pembelajaran Bahasa Indonesia",
+        subtitle: "Teks Berita - Fase F/Kelas XI",
+        menu_item_1: "Informasi Umum",
+        menu_item_2: "Kompetensi Inti",
+      };
+
+      let currentView = "home";
+
+      async function onConfigChange(config) {
+        const backgroundColor =
+          config.background_color || defaultConfig.background_color;
+        const cardColor = config.card_color || defaultConfig.card_color;
+        const textColor = config.text_color || defaultConfig.text_color;
+        const primaryActionColor =
+          config.primary_action_color || defaultConfig.primary_action_color;
+        const secondaryActionColor =
+          config.secondary_action_color || defaultConfig.secondary_action_color;
+        const mainTitle = config.main_title || defaultConfig.main_title;
+        const subtitle = config.subtitle || defaultConfig.subtitle;
+        const menuItem1 = config.menu_item_1 || defaultConfig.menu_item_1;
+        const menuItem2 = config.menu_item_2 || defaultConfig.menu_item_2;
+
+        document.getElementById("app").style.background = backgroundColor;
+
+        document.getElementById("mainTitle").textContent = mainTitle;
+        document.getElementById("subtitle").textContent = subtitle;
+
+        document.getElementById("menuItem1").textContent = menuItem1;
+        document.getElementById("menuItem2").textContent = menuItem2;
+
+        const menuCards = document.querySelectorAll(".menu-card");
+        menuCards.forEach((card) => {
+          card.style.background = cardColor;
+          card.style.color = textColor;
+        });
+
+        const cardButtons = document.querySelectorAll(".menu-card button");
+        cardButtons.forEach((btn) => {
+          btn.style.background = primaryActionColor;
+          btn.style.color = "#ffffff";
+        });
+
+        const backButtons = document.querySelectorAll('[id^="backBtn"]');
+        backButtons.forEach((btn) => {
+          btn.style.background = secondaryActionColor;
+          btn.style.color = "#ffffff";
+        });
+
+        const contentBoxes = document.querySelectorAll(
+          "#infoUmumView > div > div, #kompetensiView > div > div"
+        );
+        contentBoxes.forEach((box) => {
+          if (!box.classList.contains("info-section")) {
+            box.style.background = cardColor;
+            box.style.color = textColor;
+          }
+        });
+      }
+
+      function showView(viewName) {
+        const views = ["homeView", "infoUmumView", "kompetensiView"];
+        views.forEach((view) => {
+          const element = document.getElementById(view);
+          if (view === viewName) {
+            element.classList.add("active");
+          } else {
+            element.classList.remove("active");
+          }
+        });
+        currentView = viewName;
+      }
+
+      document.getElementById("menuCard1").addEventListener("click", () => {
+        showView("infoUmumView");
+      });
+
+      document.getElementById("menuCard2").addEventListener("click", () => {
+        showView("kompetensiView");
+      });
+
+      document.getElementById("backBtn1").addEventListener("click", () => {
+        showView("homeView");
+      });
+
+      document.getElementById("backBtn2").addEventListener("click", () => {
+        showView("homeView");
+      });
+
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities: (config) => ({
+            recolorables: [
+              {
+                get: () =>
+                  config.background_color || defaultConfig.background_color,
+                set: (value) => {
+                  config.background_color = value;
+                  window.elementSdk.setConfig({ background_color: value });
+                },
+              },
+              {
+                get: () => config.card_color || defaultConfig.card_color,
+                set: (value) => {
+                  config.card_color = value;
+                  window.elementSdk.setConfig({ card_color: value });
+                },
+              },
+              {
+                get: () => config.text_color || defaultConfig.text_color,
+                set: (value) => {
+                  config.text_color = value;
+                  window.elementSdk.setConfig({ text_color: value });
+                },
+              },
+              {
+                get: () =>
+                  config.primary_action_color ||
+                  defaultConfig.primary_action_color,
+                set: (value) => {
+                  config.primary_action_color = value;
+                  window.elementSdk.setConfig({ primary_action_color: value });
+                },
+              },
+              {
+                get: () =>
+                  config.secondary_action_color ||
+                  defaultConfig.secondary_action_color,
+                set: (value) => {
+                  config.secondary_action_color = value;
+                  window.elementSdk.setConfig({
+                    secondary_action_color: value,
+                  });
+                },
+              },
+            ],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined,
+          }),
+          mapToEditPanelValues: (config) =>
+            new Map([
+              ["main_title", config.main_title || defaultConfig.main_title],
+              ["subtitle", config.subtitle || defaultConfig.subtitle],
+              ["menu_item_1", config.menu_item_1 || defaultConfig.menu_item_1],
+              ["menu_item_2", config.menu_item_2 || defaultConfig.menu_item_2],
+            ]),
+        });
+      }
+
+      onConfigChange(defaultConfig);
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9a5812b2157f0a12',t:'MTc2NDMxNDExNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
